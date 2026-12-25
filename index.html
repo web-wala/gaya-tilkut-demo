@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gaya Tilkut — Premium Heritage Sweets | Demo</title>
+<meta name="description" content="Authentic Gaya tilkut, anarsa and winter sweets delivered across India. UPI and COD available.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,'Times New Roman',serif}
+body{background:#fff8ee;color:#3b1d0e}
+header{position:sticky;top:0;background:#4a1207;color:#f7d774;display:flex;justify-content:space-between;align-items:center;padding:14px 5%;z-index:9;box-shadow:0 2px 12px #0004}
+.logo{font-size:26px;font-weight:bold;letter-spacing:1px}.logo span{color:#fff}
+.cartbtn{background:#f7d774;color:#4a1207;border:0;padding:10px 18px;border-radius:30px;font-weight:bold;cursor:pointer;font-size:16px}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:50px 5%;background:linear-gradient(120deg,#fff3d9,#ffe3b3)}
+.hero h1{font-size:52px;line-height:1.1;color:#6b1a08}.hero p{font-size:19px;margin:18px 0;color:#6b4630}
+.hero img{width:100%;border-radius:22px;box-shadow:0 18px 40px #6b1a0840}
+.cta{background:#8a1c07;color:#fff;border:0;padding:15px 32px;font-size:18px;border-radius:30px;cursor:pointer}
+.badges{display:flex;gap:14px;flex-wrap:wrap;padding:22px 5%;justify-content:center}
+.badge{background:#fff;border:1px solid #e8c98a;padding:12px 20px;border-radius:30px;font-size:15px}
+h2{text-align:center;font-size:36px;color:#6b1a08;margin:40px 0 8px}
+.sub{text-align:center;color:#8a6a50;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;padding:0 5% 50px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #6b1a0822}
+.card img{width:100%;height:220px;object-fit:cover}
+.card .in{padding:18px}.card h3{font-size:21px}.card p{color:#8a6a50;font-size:14px;margin:6px 0 12px}
+.sizes{display:flex;gap:8px;margin-bottom:12px}
+.sizes button{flex:1;padding:8px;border:1px solid #c98f3d;background:#fff8ee;border-radius:10px;cursor:pointer}
+.sizes button.on{background:#8a1c07;color:#fff}
+.price{font-size:22px;font-weight:bold;color:#8a1c07}
+.add{width:100%;margin-top:12px;background:#f0a500;color:#3b1d0e;border:0;padding:13px;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:50px 5%;background:#4a1207;color:#ffe9c4}
+.story img{width:100%;border-radius:20px}.story h2{color:#f7d774;text-align:left;margin:0 0 14px}
+.story p{font-size:17px;line-height:1.6}
+.reviews{padding:10px 5% 50px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.rev{background:#fff;padding:22px;border-radius:16px;box-shadow:0 6px 18px #6b1a0818}
+.rev b{color:#8a1c07}
+footer{background:#2c0a03;color:#e8c98a;text-align:center;padding:34px 5%;font-size:15px;line-height:1.8}
+.wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;text-decoration:none;padding:15px 22px;border-radius:40px;font-weight:bold;box-shadow:0 8px 22px #0005;z-index:9}
+.drawer{position:fixed;top:0;right:-420px;width:min(400px,92vw);height:100%;background:#fff;z-index:20;transition:.3s;box-shadow:-8px 0 30px #0004;padding:24px;overflow:auto}
+.drawer.open{right:0}.drawer h3{font-size:24px;margin-bottom:16px}
+.line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0ddba}
+.qty button{width:26px;height:26px;border-radius:50%;border:1px solid #c98f3d;background:#fff8ee;cursor:pointer}
+.total{font-size:20px;font-weight:bold;margin:18px 0}
+.checkout{width:100%;background:#8a1c07;color:#fff;border:0;padding:15px;border-radius:12px;font-size:17px;cursor:pointer}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
+.modal.open{display:flex}.box{background:#fff;border-radius:20px;padding:28px;width:min(480px,100%);max-height:92vh;overflow:auto}
+.box h3{font-size:24px;margin-bottom:14px}.box input,.box textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #d9bd8a;border-radius:10px;font-size:15px}
+.pay{display:flex;gap:10px;margin:14px 0}.pay label{flex:1;border:1px solid #c98f3d;border-radius:12px;padding:13px;cursor:pointer;text-align:center}
+.note{font-size:13px;color:#8a6a50;margin-top:10px;text-align:center}
+@media(max-width:760px){.hero,.story{grid-template-columns:1fr}.hero h1{font-size:38px}}
+</style></head><body>
+<header><div class="logo">GAYA <span>TILKUT</span></div>
+<button class="cartbtn" onclick="openCart()">Tokri (<span id="count">0</span>)</button></header>
+<section class="hero"><div>
+<h1>Gaya ka asli tilkut, ab pure Bharat me</h1>
+<p>Sardiyon ki sabse pyaari mithaas — kurkura til, shudh gud aur Gaya ki purani pehchan. Ghar baithe order karein, taaza pack aapke darwaze par.</p>
+<button class="cta" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Abhi Order Karein</button>
+</div><img src="img/hero.jpg" alt="Gaya Tilkut"></section>
+<div class="badges"><div class="badge">UPI Payment</div><div class="badge">Cash on Delivery</div>
+<div class="badge">Pure Bharat me Delivery</div><div class="badge">Taaza Packing</div><div class="badge">WhatsApp Order</div></div>
+<h2 id="shop">Hamari Kismein</h2><p class="sub">Daam namuna hai — asli daam dukaan wala tay karega</p>
+<div class="grid" id="grid"></div>
+<section class="story"><img src="img/gift.jpg" alt="Gift pack"><div>
+<h2>Gaya ki pehchan, har ghar tak</h2>
+<p>Tilkut sirf mithaas nahi hai — ye Gaya ki sardi, Makar Sankranti ki subah aur bahar rehne wale Bihariyon ke liye ghar ki yaad hai.</p>
+<p style="margin-top:12px">Har pack taaza banta hai, achhi packing me band hota hai, taaki tilkut kurkura hi aap tak pahunche. UPI se pehle dein ya ghar par paise dein — jaise aapko aasan lage.</p>
+</div></section>
+<h2>Graahak kya kehte hain</h2><p class="sub">Namuna raay — asli raay yahan lagegi</p>
+<div class="reviews">
+<div class="rev">5/5<p>"Delhi me reh kar Gaya ka swaad mil gaya. Packing bhi bahut achhi thi."</p><b>— Namuna Graahak, Delhi</b></div>
+<div class="rev">5/5<p>"Kurkura aur taaza, bilkul dukaan jaisa. COD se order aasan raha."</p><b>— Namuna Graahak, Patna</b></div>
+<div class="rev">5/5<p>"Maa ke liye bheja tha, bahut khush hui. Phir se order karunga."</p><b>— Namuna Graahak, Bengaluru</b></div>
+</div>
+<footer><b>GAYA TILKUT</b> — Premium Heritage Sweets, Gaya, Bihar<br>
+Order: WhatsApp par message karein · UPI aur COD uplabdh<br>
+Demo website by Web Wala, Gaya</footer>
+<a class="wa" href="#" onclick="alert('Namuna hai — asli WhatsApp number yahan lagega');return false">WhatsApp Order</a>
+<div class="drawer" id="drawer"><h3>Aapki Tokri</h3><div id="lines"></div>
+<div class="total" id="total"></div>
+<button class="checkout" onclick="openCheckout()">Kharidne ke liye aage badhein</button>
+<p class="note">Delivery charge checkout par dikhega · UPI / COD dono chalega</p>
+<button class="checkout" style="background:#eee;color:#333;margin-top:10px" onclick="closeCart()">Band karein</button></div>
+<div class="modal" id="modal"><div class="box"><h3>Order ki jaankari</h3>
+<input placeholder="Aapka naam"><input placeholder="Mobile number">
+<textarea placeholder="Poora pata (ghar, gali, shahar, PIN)"></textarea>
+<div class="pay"><label><input type="radio" name="pay" checked> UPI se dein</label>
+<label><input type="radio" name="pay"> Ghar par dein (COD)</label></div>
+<div class="total" id="ctotal"></div>
+<button class="checkout" onclick="placeOrder()">Order Pakka Karein</button>
+<p class="note">Ye namuna panna hai — asli order yahan se nahi jayega</p>
+<button class="checkout" style="background:#eee;color:#333;margin-top:8px" onclick="document.getElementById('modal').classList.remove('open')">Wapas</button>
+</div></div>
+<script>
+const P=[
+{n:"Sada Tilkut",d:"Kurkura til, shudh gud — sabse zyada bikne wala",img:"img/hero.jpg",p:[149,279,529]},
+{n:"Kesar Tilkut",d:"Kesar aur pista ke saath khaas wala swaad",img:"img/kesar.jpg",p:[199,379,719]},
+{n:"Gud Tilkut",d:"Desi gud ki mithaas, halka aur kurkura",img:"img/anarsa.jpg",p:[159,299,569]},
+{n:"Ilaichi Tilkut",d:"Ilaichi ki khushboo wala naya swaad",img:"img/kesar.jpg",p:[169,319,599]},
+{n:"Anarsa",d:"Chawal aur til wala purana Bihari swaad",img:"img/anarsa.jpg",p:[139,259,489]},
+{n:"Gift Pack",d:"Tyohar par bhejne ke liye sundar dabba",img:"img/gift.jpg",p:[299,549,999]}];
+const S=["250g","500g","1kg"];let cart=[];
+const grid=document.getElementById('grid');
+P.forEach((x,i)=>{grid.innerHTML+='<div class="card"><img src="'+x.img+'" alt="'+x.n+'"><div class="in"><h3>'+x.n+'</h3><p>'+x.d+'</p><div class="sizes">'+S.map((s,j)=>'<button id="s'+i+'-'+j+'" class="'+(j==1?'on':'')+'" onclick="pick('+i+','+j+')">'+s+'</button>').join('')+'</div><span class="price" id="pr'+i+'">Rs '+x.p[1]+'</span> <small>(namuna daam)</small><button class="add" onclick="add('+i+')">Tokri me Daalein</button></div></div>';x.sel=1});
+function pick(i,j){P[i].sel=j;S.forEach((_,k)=>document.getElementById('s'+i+'-'+k).classList.toggle('on',k==j));document.getElementById('pr'+i).textContent='Rs '+P[i].p[j]}
+function add(i){const key=i+'-'+P[i].sel;const f=cart.find(c=>c.key==key);if(f)f.q++;else cart.push({key,n:P[i].n+' '+S[P[i].sel],p:P[i].p[P[i].sel],q:1});render();openCart()}
+function ch(k,d){const f=cart.find(c=>c.key==k);f.q+=d;if(f.q<1)cart=cart.filter(c=>c.key!=k);render()}
+function render(){document.getElementById('count').textContent=cart.reduce((a,c)=>a+c.q,0);
+document.getElementById('lines').innerHTML=cart.length?cart.map(c=>'<div class="line"><span>'+c.n+'<br><span class="qty"><button onclick="ch(\''+c.key+'\',-1)">-</button> '+c.q+' <button onclick="ch(\''+c.key+'\',1)">+</button></span></span><b>Rs '+(c.p*c.q)+'</b></div>').join(''):'<p>Tokri khaali hai. Kuch meetha daalein!</p>';
+const t=cart.reduce((a,c)=>a+c.p*c.q,0);
+document.getElementById('total').textContent='Kul: Rs '+t;
+document.getElementById('ctotal').textContent='Kul dena hai: Rs '+t+' (namuna)'}
+function openCart(){document.getElementById('drawer').classList.add('open')}
+function closeCart(){document.getElementById('drawer').classList.remove('open')}
+function openCheckout(){if(!cart.length){alert('Pehle tokri me kuch daalein');return}closeCart();document.getElementById('modal').classList.add('open')}
+function placeOrder(){alert('Dhanyavaad! Ye namuna hai — asli dukaan me order yahin se pakka hoga, UPI ya COD se.');document.getElementById('modal').classList.remove('open');cart=[];render()}
+render();
+</script></body></html>
